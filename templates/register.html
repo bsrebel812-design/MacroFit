@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block content %}
+<div class="auth-card wide"><h1>Create Account</h1>
+<form method="post" class="row g-3">
+<div class="col-md-6"><input name="name" class="form-control" placeholder="Full name" required></div>
+<div class="col-md-6"><input name="email" class="form-control" type="email" placeholder="Email" required></div>
+<div class="col-md-6"><input name="password" class="form-control" type="password" placeholder="Password" required></div>
+<div class="col-md-3"><input name="age" class="form-control" type="number" placeholder="Age"></div>
+<div class="col-md-3"><select name="gender" class="form-select"><option value="">Gender</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+<div class="col-md-6"><input name="height" class="form-control" type="number" step=".01" placeholder="Height (cm)"></div>
+<div class="col-md-6"><input name="weight" class="form-control" type="number" step=".01" placeholder="Weight (kg)"></div>
+<div class="col-12"><button class="btn btn-dark w-100">Register</button></div></form>
+<p class="mt-3"><a href="/login">Back to login</a></p></div>{% endblock %}

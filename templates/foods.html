@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block content %}<h2>Food Database</h2>
+<div class="card p-4 mb-4"><form method="post" class="row g-2">
+<input class="form-control col" name="food_name" placeholder="Food name" required>
+<input class="form-control col" name="serving_size" placeholder="Serving size">
+<input class="form-control col" name="calories" type="number" step=".1" placeholder="Calories" required>
+<input class="form-control col" name="protein" type="number" step=".1" placeholder="Protein g">
+<input class="form-control col" name="carbs" type="number" step=".1" placeholder="Carbs g">
+<input class="form-control col" name="fat" type="number" step=".1" placeholder="Fat g">
+<button class="btn btn-dark">Add Food</button></form></div>
+<div class="card p-4"><table class="table"><tr><th>Food</th><th>Serving</th><th>Calories</th><th>Protein</th><th>Carbs</th><th>Fat</th></tr>
+{% for f in foods %}<tr><td>{{f.FoodName}}</td><td>{{f.ServingSize}}</td><td>{{f.Calories}}</td><td>{{f.Protein}}</td><td>{{f.Carbohydrates}}</td><td>{{f.Fat}}</td></tr>{% endfor %}</table></div>{% endblock %}

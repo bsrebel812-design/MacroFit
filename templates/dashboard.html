@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block content %}
+<div class="top"><div><h2>Good day, {{user.Name}} 👋</h2><p class="muted">Here is your nutrition overview.</p></div></div>
+<div class="row g-3">
+<div class="col-md-3"><div class="stat"><small>Calories</small><h3>{{"%.0f"|format(totals.Calories)}}</h3><p>of {{goal.DailyCalories|int}} kcal</p></div></div>
+<div class="col-md-3"><div class="stat"><small>Protein</small><h3>{{"%.1f"|format(totals.Protein)}}g</h3><p>Goal {{goal.ProteinGoal|int}}g</p></div></div>
+<div class="col-md-3"><div class="stat"><small>Carbs</small><h3>{{"%.1f"|format(totals.Carbs)}}g</h3><p>Goal {{goal.CarbsGoal|int}}g</p></div></div>
+<div class="col-md-3"><div class="stat"><small>Exercise</small><h3>{{"%.0f"|format(burned)}}</h3><p>kcal burned</p></div></div>
+</div>
+<div class="card mt-4"><div class="card-body"><h5>Today's Meals</h5>
+{% if meals %}<div class="table-responsive"><table class="table"><tr><th>Meal</th><th>Food</th><th>Qty</th><th>Calories</th></tr>
+{% for m in meals %}<tr><td>{{m.MealType}}</td><td>{{m.FoodName}}</td><td>{{m.Quantity}}</td><td>{{m.Calories|round(0)}} kcal</td></tr>{% endfor %}</table></div>
+{% else %}<p class="muted">No meals logged today. <a href="/meals">Add your first meal.</a></p>{% endif %}
+<a class="btn btn-dark" href="/meals">Manage Meals</a></div></div>{% endblock %}

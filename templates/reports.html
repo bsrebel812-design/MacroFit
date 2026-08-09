@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}<h2>Reports & Analytics</h2>
+<div class="row g-4"><div class="col-lg-7"><div class="card p-4"><h5>Nutrition Trend</h5><canvas id="nutritionChart"></canvas></div></div>
+<div class="col-lg-5"><div class="card p-4"><h5>Weight Trend</h5><canvas id="weightChart"></canvas></div></div></div>
+<script>
+const report={{report|tojson}}; const weights={{weights|tojson}};
+new Chart(document.getElementById('nutritionChart'),{type:'line',data:{labels:report.map(x=>x.date),datasets:[
+{label:'Calories',data:report.map(x=>x.calories)},{label:'Protein',data:report.map(x=>x.protein)},{label:'Carbs',data:report.map(x=>x.carbs)}]}});
+new Chart(document.getElementById('weightChart'),{type:'line',data:{labels:weights.map(x=>x.date),datasets:[{label:'Weight (kg)',data:weights.map(x=>x.weight)}]}});
+</script>{% endblock %}

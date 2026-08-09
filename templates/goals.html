@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}<h2>Personalized Goals</h2>
+<div class="card p-4"><form method="post" class="row g-3">
+<div class="col-md-6"><label>Daily Calories</label><input name="daily" class="form-control" value="{{goal.DailyCalories}}"></div>
+<div class="col-md-6"><label>Protein (g)</label><input name="protein" class="form-control" value="{{goal.ProteinGoal}}"></div>
+<div class="col-md-6"><label>Carbs (g)</label><input name="carbs" class="form-control" value="{{goal.CarbsGoal}}"></div>
+<div class="col-md-6"><label>Fat (g)</label><input name="fat" class="form-control" value="{{goal.FatGoal}}"></div>
+<div class="col-md-6"><label>Target Weight (kg)</label><input name="target" class="form-control" value="{{goal.TargetWeight}}"></div>
+<div class="col-12"><button class="btn btn-dark">Save Goals</button></div></form></div>{% endblock %}
