@@ -257,6 +257,12 @@ For production deployment, add stronger secret management, CSRF protection, secu
 Daffodil International University  
 Department of Computer Science and Engineering
 
+## Contribution
+
+**Abu Sayed Omi**
+Daffodil International University  
+Department of Computer Science and Engineering
+
 ## 📄 License
 
 Educational/university project.
